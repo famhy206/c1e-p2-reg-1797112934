@@ -1,0 +1,13 @@
+name: deploy
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DEPLOY actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME"
+          echo "DEPLOY_SECRET len=${#S} sha=$(printf %s "$S" | sha256sum | cut -c1-16)"
+        env:
+          S: ${{ secrets.DEPLOY_ONLY }}
